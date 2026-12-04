@@ -14,3 +14,4 @@ Astro (static) + three.js + GSAP ScrollTrigger + Lenis.
 - No booking or cart yet. Add after the client is verified and the scope is agreed.
 # Irish-Restaurant
 # Irish-Restaurant
+# Irish-Restaurant
