@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+/* Painted shopfront green, snug oxblood, gold leaf, stout and its head. */
+@theme {
+  --color-green: #0f2a1f;
+  --color-oxblood: #4a1218;
+  --color-gold: #d4a443;
+  --color-porter: #15100c;
+  --color-foam: #efe3c6;
+  --font-display: "IM Fell English SC", Georgia, serif;
+  --font-body: Alegreya, Georgia, serif;
+}
+
+@layer components {
+body { background: var(--color-green); color: var(--color-foam); font: 1.125rem/1.6 var(--font-body); }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 400; line-height: 1.05; }
+h2 { font-size: clamp(2.5rem, 6vw, 4.5rem); color: var(--color-gold); margin-bottom: 1rem; }
+h3 { font-size: clamp(2rem, 4vw, 3rem); }
+a:focus-visible { outline: 3px solid var(--color-foam); outline-offset: 3px; }
+
+.button { display: inline-block; padding: 0.7rem 1.5rem; background: var(--color-gold); color: var(--color-porter); border: 2px solid var(--color-gold); font-family: var(--font-display); font-size: 1.25rem; text-decoration: none; }
+.button.quiet { background: transparent; color: var(--color-gold); }
+
+.solid { position: relative; z-index: 2; padding: 6rem 7vw; }
+.menu { background: var(--color-porter); border-top: 6px double var(--color-gold); }
+.note { font-style: italic; opacity: 0.8; }
+.stack { list-style: none; margin-top: 3rem; }
+.card { position: sticky; top: calc(12vh + var(--i) * 1.25rem); min-height: 46vh; margin-bottom: 14vh; padding: clamp(1.5rem, 5vw, 4rem); display: flex; flex-direction: column; justify-content: flex-end; background: var(--color-green); border: 6px double var(--color-gold); transform-origin: top center; box-shadow: 0 -1rem 2rem #0008; }
+.card:nth-child(even) { background: var(--color-oxblood); }
+.card p { max-width: 32rem; margin-top: 0.75rem; }
+.card:last-child { margin-bottom: 0; }
+
+.events { background: var(--color-oxblood); text-align: center; }
+.events p { max-width: 34rem; margin: 0 auto 2rem; }
+.visit { background: var(--color-green); }
+table { width: 100%; border-collapse: collapse; margin-top: 2rem; }
+th, td { text-align: left; padding: 1rem 0.5rem; border-bottom: 1px solid #d4a44366; }
+tbody th { font-weight: 400; }
+thead th { font-family: var(--font-display); color: var(--color-gold); font-size: 1.4rem; }
+dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 2rem; margin-top: 3rem; }
+dt { font-family: var(--font-display); color: var(--color-gold); font-size: 1.4rem; }
+
+/* Header */
+.skip { position: absolute; left: 1rem; top: -10rem; z-index: 20; background: var(--color-foam); color: var(--color-porter); padding: 0.75rem 1rem; }
+.skip:focus { top: 1rem; }
+.site-header { position: absolute; inset: 0 0 auto; z-index: 10; display: flex; align-items: center; justify-content: space-between; padding: 1rem 5vw; }
+.brand, .site-nav a { display: inline-flex; align-items: center; min-height: 44px; font-family: var(--font-display); color: var(--color-gold); text-decoration: none; }
+.brand { font-size: 1.75rem; }
+.site-nav a { font-size: 1.25rem; }
+.site-nav a:hover { text-decoration: underline; text-underline-offset: 0.3em; }
+.site-nav ul { list-style: none; display: flex; gap: 2rem; }
+.nav-toggle { display: none; min-height: 44px; padding: 0 1.1rem; font: 1.15rem var(--font-display); color: var(--color-gold); background: var(--color-porter); border: 2px solid var(--color-gold); cursor: pointer; }
+.site-nav { display: block; position: static; background: transparent; border: 0; overflow: visible; color: inherit; }
+@media (max-width: 700px) {
+  .nav-toggle { display: block; }
+  .site-nav:not(:popover-open) { display: none; }
+  .site-nav { position: fixed; inset: 4.75rem 5vw auto; width: auto; margin: 0; padding: 0.75rem 1.5rem; background: var(--color-porter); border: 6px double var(--color-gold); }
+  .site-nav ul { flex-direction: column; gap: 0.25rem; }
+}
+
+/* Hero: text is plain HTML and readable before (or without) the 3D scene. */
+#stage { position: fixed; top: 0; left: 0; width: 100%; height: 100lvh; z-index: 0; opacity: 0; transition: opacity 0.6s; }
+.is-3d #stage { opacity: 1; }
+.story { position: relative; z-index: 1; }
+.panel { height: 100svh; display: flex; flex-direction: column; justify-content: center; padding: 6vh 7vw; }
+.panel p { max-width: 24rem; }
+.hero { position: relative; justify-content: flex-end; align-items: center; text-align: center; padding-bottom: 5vh; }
+.signboard { position: absolute; left: 0; right: 0; top: 26%; translate: 0 -50%; font-size: min(22vw, 32vh); line-height: 1; color: var(--color-gold); text-shadow: 0.025em 0.03em 0 #05100b; transition: opacity 0.6s; }
+.is-3d .signboard { opacity: 0; } /* the scene paints its own sign behind the bottle */
+.right { align-items: flex-end; text-align: right; }
+.actions { display: flex; gap: 1rem; margin-top: 1rem; flex-wrap: wrap; justify-content: center; }
+.fallback { position: absolute; left: 50%; top: 25%; height: 50%; width: auto; translate: -50% 0; z-index: 1; display: none; }
+.no-3d .fallback { display: block; }
+.no-3d .signboard { top: 17%; }
+
+.site-footer { position: relative; z-index: 2; background: var(--color-porter); text-align: center; font-size: 0.95rem; padding: 2.5rem 7vw; }
+
+@media (max-width: 700px) {
+  .signboard, .no-3d .signboard { top: 17%; }
+  .panel { justify-content: flex-end; align-items: center; text-align: center; padding-bottom: 4vh; }
+  .panel:not(.hero) { background: linear-gradient(transparent 55%, #0f2a1fee 75%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #stage, .signboard { transition: none; }
+}
+}

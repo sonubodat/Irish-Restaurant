@@ -1,0 +1,20 @@
+---
+import site from '../../data/site.json';
+---
+<header class="site-header">
+  <a class="brand" href="/">{site.short}</a>
+  <button type="button" class="nav-toggle" popovertarget="site-nav">Menu</button>
+  <nav id="site-nav" class="site-nav" popover aria-label="Main">
+    <ul>
+      {site.nav.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
+    </ul>
+  </nav>
+</header>
+
+<script>
+  // The popover handles open, Escape and outside clicks; close it after picking a link.
+  const nav = document.getElementById('site-nav');
+  nav?.addEventListener('click', (e) => {
+    if ((e.target as Element).closest('a') && nav.matches(':popover-open')) nav.hidePopover();
+  });
+</script>

@@ -1,0 +1,11 @@
+{
+  "name": "Chauve Irish Restaurant",
+  "short": "Chauve",
+  "city": "Atlanta, Georgia",
+  "nav": [
+    { "label": "Menu", "href": "/#menu" },
+    { "label": "Private parties", "href": "/#events" },
+    { "label": "Find us", "href": "/#visit" }
+  ],
+  "ageNotice": ""
+}

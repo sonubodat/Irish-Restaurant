@@ -1,0 +1,23 @@
+---
+import hours from '../../data/hours.json';
+---
+<section id="events" class="solid events">
+  <h2>Bring the whole crowd</h2>
+  <p>Birthdays, work nights, wakes and match days. Tell us how many and we will set the room.</p>
+  <a class="button" href="#visit">Ask about a private party</a>
+</section>
+
+<section id="visit" class="solid visit">
+  <h2>Find us</h2>
+  <table>
+    <thead><tr><th scope="col">Day</th><th scope="col">Open</th></tr></thead>
+    <tbody>
+      {hours.map((h) => <tr><th scope="row">{h.day}</th><td>{h.open}</td></tr>)}
+    </tbody>
+  </table>
+  <dl>
+    <div><dt>Address</dt><dd>To be confirmed, Atlanta, GA</dd></div>
+    <div><dt>Phone</dt><dd>To be confirmed</dd></div>
+    <div><dt>Email</dt><dd>To be confirmed</dd></div>
+  </dl>
+</section>

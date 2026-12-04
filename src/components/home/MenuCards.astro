@@ -1,0 +1,15 @@
+---
+import menu from '../../data/menu.json';
+---
+<section id="menu" class="solid menu">
+  <h2>From the kitchen</h2>
+  <p class="note">Sample dishes. The final menu and prices come from the restaurant.</p>
+  <ol class="stack">
+    {menu.map((item, i) => (
+      <li class="card" style={`--i:${i}`}>
+        <h3>{item.name}</h3>
+        <p>{item.description}</p>
+      </li>
+    ))}
+  </ol>
+</section>

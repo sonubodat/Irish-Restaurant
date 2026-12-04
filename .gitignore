@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.astro/
+# private business files: never commit
+*.xlsx
+readme.txt
+reply_to_charlotte.txt
+*.pdf
+_private/
+1.md
+1.jpg
+pexels-*.jpg
+.dev.vars
+.DS_Store
+.dist/
