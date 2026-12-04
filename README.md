@@ -13,3 +13,4 @@ Astro (static) + three.js + GSAP ScrollTrigger + Lenis.
 - Set the real domain in `astro.config.mjs`.
 - No booking or cart yet. Add after the client is verified and the scope is agreed.
 # Irish-Restaurant
+# Irish-Restaurant
