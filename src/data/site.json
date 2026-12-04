@@ -3,9 +3,17 @@
   "short": "Chauve",
   "city": "Atlanta, Georgia",
   "nav": [
-    { "label": "Menu", "href": "/#menu" },
-    { "label": "Private parties", "href": "/#events" },
-    { "label": "Find us", "href": "/#visit" }
+    { "label": "Menu", "href": "/menu/" },
+    { "label": "Drinks", "href": "/drinks/" },
+    { "label": "Specials", "href": "/specials/" },
+    { "label": "Private events", "href": "/private-events/" },
+    { "label": "Gallery", "href": "/gallery/" },
+    { "label": "About", "href": "/about/" },
+    { "label": "Contact", "href": "/contact/" }
   ],
-  "ageNotice": ""
+  "ageNotice": "",
+  "address": "",
+  "phone": "",
+  "email": "",
+  "mapUrl": ""
 }

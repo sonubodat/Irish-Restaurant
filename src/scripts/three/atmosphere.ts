@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 
-// Canvas-painted textures and shaders for the room behind the bottle.
+// Canvas-painted textures and shaders for the room behind the pint.
 
 /** Gold-leaf signboard lettering, like a painted pub shopfront. */
 export function signboard() {
@@ -26,7 +26,7 @@ export function signboard() {
   );
 }
 
-/** Warm lamp glow. Also gives the empty glass neck something to refract. */
+/** Warm lamp glow. Also gives the clear glass something to refract. */
 export function lamp() {
   return new THREE.Mesh(
     new THREE.PlaneGeometry(6, 8),
@@ -80,4 +80,34 @@ export function bubbles(count = 260) {
   const points = new THREE.Points(geometry, material);
   points.frustumCulled = false;
   return points;
+}
+
+/** Dark pub counter with a brass edge and the soft shadow of the glass. Its top edge is y = 0. */
+export function counter() {
+  const canvas = document.createElement('canvas');
+  canvas.width = 1024;
+  canvas.height = 512;
+  const g = canvas.getContext('2d')!;
+  g.fillStyle = '#1c100a';
+  g.fillRect(0, 0, 1024, 512);
+  for (let i = 0; i < 260; i++) {
+    // wood grain
+    g.globalAlpha = 0.05 + ((i * 37) % 10) / 90;
+    g.fillStyle = i % 3 ? '#6b3f1e' : '#000000';
+    g.fillRect((i * 331) % 1024, (i * 97) % 512, 120 + ((i * 53) % 420), 1 + (i % 3));
+  }
+  g.globalAlpha = 1;
+  g.fillStyle = '#d4a443';
+  g.fillRect(0, 0, 1024, 7);
+  const shade = g.createRadialGradient(0, 0, 0, 0, 0, 1);
+  shade.addColorStop(0, '#000d');
+  shade.addColorStop(1, '#0000');
+  g.translate(512, 12);
+  g.scale(110, 34);
+  g.fillStyle = shade;
+  g.fillRect(-1, -1, 2, 2);
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  const geometry = new THREE.PlaneGeometry(1, 1).translate(0, -0.5, 0);
+  return new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({ map: texture, transparent: true, toneMapped: false }));
 }

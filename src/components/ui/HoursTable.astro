@@ -1,0 +1,10 @@
+---
+import hours from '../../data/hours.json';
+---
+<table>
+  <caption class="sr-only">Opening hours</caption>
+  <thead><tr><th scope="col">Day</th><th scope="col">Open</th></tr></thead>
+  <tbody>
+    {hours.map((h) => <tr><th scope="row">{h.day}</th><td>{h.open}</td></tr>)}
+  </tbody>
+</table>

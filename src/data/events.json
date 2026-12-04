@@ -1,0 +1,5 @@
+[
+  { "id": "birthdays", "name": "Birthdays", "description": "Celebrate your birthday with a table, a toast and a good meal." },
+  { "id": "work-nights", "name": "Work nights", "description": "Ask about a team dinner or end-of-week get-together." },
+  { "id": "match-days", "name": "Match days", "description": "Meeting up around a game? Ask the restaurant what it can offer." }
+]

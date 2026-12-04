@@ -16,7 +16,6 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   cards.slice(0, -1).forEach((card, i) => {
     gsap.to(card, {
       scale: 0.92,
-      filter: 'brightness(0.65)',
       ease: 'none',
       scrollTrigger: { trigger: cards[i + 1], start: 'top 65%', end: 'top 15%', scrub: true },
     });

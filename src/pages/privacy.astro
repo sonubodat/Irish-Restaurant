@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import PageIntro from '../components/ui/PageIntro.astro';
+import site from '../data/site.json';
+
+const analytics = Boolean(import.meta.env.PUBLIC_GA4_ID || import.meta.env.PUBLIC_CLARITY_ID);
+---
+<Base title="Privacy | Chauve Irish Restaurant, Atlanta" description="Draft privacy policy for the Chauve website: reservation requests, cookies and analytics.">
+  <PageIntro title="Privacy policy (draft, awaiting restaurant approval)">Last updated 4 December 2026.</PageIntro>
+  <section class="solid page paper">
+    <div>
+      <h2>What we collect</h2>
+      <p>When you send a table request: your name, email, phone number, date, time, party size, notes and any dishes you add.</p>
+      <h2>Why</h2>
+      <p>To answer your request, contact you to confirm it and send you an acknowledgement. We also use technical data such as your IP address to block spam and abuse.</p>
+      <h2>Who processes it</h2>
+      <ul>
+        <li>Cloudflare hosts the site and runs Turnstile, the security check on the request form.</li>
+        <li>Resend delivers the request emails.</li>
+        <li>Google Analytics and Microsoft Clarity measure how the site is used, only if you accept analytics.</li>
+        <li>Google Maps loads only if you choose to show the map or open directions.</li>
+      </ul>
+      <h2>Cookies and local storage</h2>
+      <p>Your browser stores your analytics choice and your request list of dishes. Analytics cookies are set only after you accept. Cloudflare Turnstile may use what it needs to check that you are not a bot. Form fields are masked in session recordings, and what you type is not sent to analytics.</p>
+      <h2>How long we keep it</h2>
+      <p class="note">Retention period: to be confirmed by the restaurant.</p>
+      <h2>Asking for deletion</h2>
+      {site.email
+        ? <p>Email <a href={`mailto:${site.email}`}>{site.email}</a> and ask us to delete your details.</p>
+        : <p class="note">Contact email for deletion requests: to be confirmed by the restaurant.</p>}
+      <h2>Withdrawing consent</h2>
+      {analytics
+        ? <p>Choose "Cookie settings" at the foot of any page, then "Reject analytics".</p>
+        : <p>Analytics is not switched on. When it is, a "Cookie settings" button at the foot of every page will let you change your choice.</p>}
+    </div>
+  </section>
+</Base>

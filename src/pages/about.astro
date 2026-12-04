@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import PageIntro from '../components/ui/PageIntro.astro';
+import Placeholder from '../components/ui/Placeholder.astro';
+import ContactActions from '../components/ui/ContactActions.astro';
+import HoursTable from '../components/ui/HoursTable.astro';
+---
+<Base title="About | Chauve Irish Restaurant, Atlanta" description="About Chauve, an Irish kitchen and bar in Atlanta, Georgia, with visiting details.">
+  <PageIntro title="Our story">An Irish kitchen and bar in Atlanta.</PageIntro>
+  <section class="solid page paper">
+    <div><Placeholder text="The restaurant's story will be added here." /></div>
+  </section>
+  <section class="solid page tint">
+    <div>
+      <h2>Visit</h2>
+      <HoursTable />
+      <ContactActions />
+      <p class="actions">
+        <a class="button" href="/menu/">See the menu</a>
+        <a class="button quiet" href="/reserve/">Request a table</a>
+      </p>
+    </div>
+  </section>
+</Base>

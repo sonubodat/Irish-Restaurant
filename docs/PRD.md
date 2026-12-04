@@ -3,7 +3,7 @@
 Website for Chauve Irish Restaurant, Atlanta, Georgia. English only.
 
 ## Goals
-- Show the restaurant and its character, with a 3D bottle as the signature moment.
+- Show the restaurant and its character, with a 3D stout pint as the signature moment.
 - Let guests read the menu, find the place and send a reservation request.
 
 ## Phase 1 pages
@@ -11,7 +11,7 @@ Home, About, Menu, Drinks, Specials, Gallery, Reviews, Private Events, Jobs, Con
 
 ## Phase 1 features
 - Smooth scrolling and menu card transitions.
-- 3D bottle that moves with scroll and turns with mouse or finger.
+- 3D stout pint that moves with scroll and turns with mouse or finger.
 - Reservation Request Cart: enquiry with optional menu selections. Not online ordering: no payment, no live availability, no guaranteed table or food order; the restaurant confirms.
 - Email to the restaurant and acknowledgement to the guest.
 - Map, hours, contact buttons.

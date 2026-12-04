@@ -1,0 +1,47 @@
+---
+// A walk along the bar. Scene built and lit in Blender (3d/pub-scene/scene.py).
+const stops = [
+  { id: '1_hero', side: 'left', focus: '70%', label: 'At the counter', title: ['CHAUVE'], text: 'Irish kitchen & bar in Atlanta, Georgia', href: '/reserve/', action: 'Request a table' },
+  { id: '2_kitchen', side: 'right', focus: '22%', label: 'Stew and soda bread', title: ['From the', 'kitchen'], text: 'Sample dishes. The final menu comes from the restaurant.', href: '/menu/', action: 'See the menu' },
+  { id: '3_taps', side: 'left', focus: '72%', label: 'On tap', title: ['Behind', 'the taps'], text: 'The drinks list is to be confirmed by the restaurant.', href: '/drinks/', action: 'See the drinks' },
+  { id: '4_stool', side: 'right', focus: '28%', label: 'Take a seat', title: ['Bring the', 'crowd'], text: 'Bring a friend, or the whole crowd.', href: '/private-events/', action: 'Ask about a party' },
+];
+// Board and ornaments are drawn in FigCraft (3d/pub-scene/design/) and exported to /images/pub-ui/.
+const ui = '/images/pub-ui';
+---
+<section class="pub" aria-label="A look along the bar">
+  <div class="pub-view" data-side="left">
+    {stops.map((s, i) => (
+      <img class:list={['pub-still', i === 0 && 'on']} src={`/images/pub/${s.id}.webp`} alt="" width="1600" height="1000" loading="lazy" style={`--focus:${s.focus}`} />
+    ))}
+    <p class="pub-progress" aria-hidden="true">
+      {stops.map((_, i) => <span class:list={[i === 0 && 'full']}></span>)}
+    </p>
+    <p class="pub-credit">Computer-rendered illustration.</p>
+  </div>
+  <div class="pub-steps">
+    {stops.map((s, i) => (
+      <div class:list={['pub-step', s.side]}>
+        <div class="pub-card">
+          <div class="pub-board">
+            <span class="pub-cap" aria-hidden="true">{i + 1}</span>
+            <p class="pub-label">{s.label}</p>
+            <img src={`${ui}/rule.svg`} alt="" width="300" height="16" class="pub-rule" />
+            <h2 class:list={[s.title.length === 1 && 'pub-name']}>{s.title.map((line) => <span>{line} </span>)}</h2>
+            <img src={`${ui}/shamrock.svg`} alt="" width="44" height="42" class="pub-leaf" />
+            <p class="pub-text">{s.text}</p>
+            <a class="pub-button" href={s.href}>{s.action}</a>
+            <span class="pub-pints" aria-hidden="true">
+              {stops.map((_, k) => <span class:list={[k <= i && 'full']}></span>)}
+            </span>
+          </div>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
+
+<script>
+  import { initPub } from '../../scripts/pub';
+  initPub();
+</script>

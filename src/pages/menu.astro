@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import PageIntro from '../components/ui/PageIntro.astro';
+import Placeholder from '../components/ui/Placeholder.astro';
+import menu from '../data/menu.json';
+---
+<Base title="Menu | Chauve Irish Restaurant, Atlanta" description="Sample dishes from the Chauve kitchen. Add dishes to your table request.">
+  <PageIntro title="Menu"><Placeholder text="Sample dishes. Final menu and prices come from the restaurant." /></PageIntro>
+  {Object.entries(Object.groupBy(menu, (item) => item.category)).map(([category, items], i) => (
+    <section class={`solid page ${i % 2 ? 'tint' : 'paper'}`}>
+      <div class="wide">
+        <h2>{category}</h2>
+        <ul class="items">
+          {items!.map((item) => (
+            <li>
+              <h3>{item.name}</h3>
+              <p>{item.description}</p>
+              <button type="button" class="button quiet" data-add-item={item.id} data-item-name={item.name}>Add to request</button>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  ))}
+  <section class="solid page ink">
+    <p><a class="button" href="/reserve/">Review your request</a></p>
+  </section>
+  <script>
+    import { track } from '../scripts/consent';
+    track('menu_view');
+  </script>
+</Base>

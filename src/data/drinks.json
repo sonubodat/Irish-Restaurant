@@ -1,0 +1,6 @@
+[
+  { "id": "irish-coffee", "name": "Irish coffee", "description": "Hot coffee, whiskey and brown sugar under a layer of cold cream.", "category": "Coffee" },
+  { "id": "irish-stout", "name": "Irish stout", "description": "A dark, roasted stout served by the glass or bottle.", "category": "Beer" },
+  { "id": "irish-whiskey", "name": "Irish whiskey", "description": "A smooth Irish whiskey, served neat or on the rocks.", "category": "Whiskey" },
+  { "id": "cider", "name": "Cider", "description": "A crisp, refreshing apple cider.", "category": "Beer" }
+]

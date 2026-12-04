@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import PageIntro from '../components/ui/PageIntro.astro';
+import gallery from '../data/gallery.json';
+
+interface Photo { src: string; alt: string; width: number; height: number; caption?: string }
+const photos: Photo[] = gallery;
+---
+<Base title="Gallery | Chauve Irish Restaurant, Atlanta" description="Photographs of Chauve Irish Restaurant in Atlanta.">
+  <PageIntro title="Gallery" />
+  <section class="solid page paper">
+    {photos.length ? (
+      <div class="photos wide">
+        {photos.map((p) => (
+          <figure>
+            <img src={p.src} alt={p.alt} width={p.width} height={p.height} loading="lazy" />
+            {p.caption && <figcaption>{p.caption}</figcaption>}
+          </figure>
+        ))}
+      </div>
+    ) : (
+      <div class="board">
+        <p>Photographs from the restaurant are on their way.</p>
+        <p class="actions">
+          <a class="button" href="/menu/">See the menu</a>
+          <a class="button quiet" href="/contact/">Contact us</a>
+        </p>
+      </div>
+    )}
+  </section>
+</Base>

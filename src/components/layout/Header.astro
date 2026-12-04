@@ -1,14 +1,19 @@
 ---
 import site from '../../data/site.json';
+const path = Astro.url.pathname;
+const current = (href: string) => (path === href ? 'page' : undefined);
 ---
 <header class="site-header">
-  <a class="brand" href="/">{site.short}</a>
-  <button type="button" class="nav-toggle" popovertarget="site-nav">Menu</button>
+  <a class="brand" href="/" aria-current={current('/')}>{site.short}</a>
   <nav id="site-nav" class="site-nav" popover aria-label="Main">
     <ul>
-      {site.nav.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
+      {site.nav.map((link) => <li><a href={link.href} aria-current={current(link.href)}>{link.label}</a></li>)}
     </ul>
   </nav>
+  <div class="header-actions">
+    <a class="button nav-cta" href="/reserve/" aria-current={current('/reserve/')}>Reserve <span data-cart-count hidden></span></a>
+    <button type="button" class="nav-toggle" popovertarget="site-nav">Pages</button>
+  </div>
 </header>
 
 <script>

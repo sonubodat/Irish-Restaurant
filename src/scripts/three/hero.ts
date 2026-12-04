@@ -2,8 +2,8 @@ import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { createBottleModel } from './bottle';
-import { signboard, lamp, bubbles } from './atmosphere';
+import { createPintModel } from './pint';
+import { signboard, lamp, bubbles, counter } from './atmosphere';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -29,20 +29,22 @@ export async function initHero(canvas: HTMLCanvasElement) {
 
   const camera = new THREE.PerspectiveCamera(25, 1, 0.1, 100);
   const render = () => renderer.render(scene, camera);
-  const bottle = createBottleModel(small ? 400 : 900);
-  const stage = new THREE.Group(); // moved by scroll; the bottle inside is turned by the cursor
-  stage.add(bottle);
+  const pint = createPintModel(small ? 400 : 900);
+  const surge = pint.userData.uniforms as Record<'time' | 'scale' | 'settle', THREE.IUniform<number>>;
+  const stage = new THREE.Group(); // moved by scroll; the pint inside is turned by the cursor
+  stage.add(pint);
   const sign = signboard();
   sign.position.z = -1.5;
   const glow = lamp();
   glow.position.z = -2;
-  const air = bubbles(small ? 120 : 260);
-  scene.add(glow, sign, air, stage);
+  const air = bubbles(small ? 50 : 110);
+  const bar = counter();
+  scene.add(glow, sign, air, bar, stage);
 
-  const view = { w: 0, h: 0 }; // visible size, in world units, at the bottle's depth
+  const view = { w: 0, h: 0 }; // visible size, in world units, at the pint's depth
   let timeline: gsap.core.Timeline | undefined;
 
-  // Bottle position per scroll panel. Narrow screens keep it centred above the text.
+  // Pint position per scroll panel. Narrow screens keep it centred above the text.
   function choreograph() {
     timeline?.scrollTrigger?.kill();
     timeline?.kill();
@@ -50,10 +52,14 @@ export async function initHero(canvas: HTMLCanvasElement) {
     const side = narrow ? 0 : view.w * 0.22;
     const lift = narrow ? 0.75 : 0;
     const size = narrow ? 0.78 : 1;
-    const home = narrow ? { y: 0.35, s: 0.75 } : { y: 0.25, s: 0.86 };
+    const home = narrow ? { y: 0.18, s: 0.56 } : { y: -0.15, s: 0.63 };
     gsap.set(stage.position, { x: 0, y: home.y });
     gsap.set(stage.rotation, { z: 0 });
     gsap.set(stage.scale, { x: home.s, y: home.s, z: home.s });
+    // The counter's edge meets the foot of the glass (the pint is 1.75 units below its centre).
+    bar.position.y = home.y - 1.75 * home.s;
+    bar.scale.set(view.w * 1.2, view.h * 0.6, 1);
+    gsap.set(bar.material, { opacity: 1 });
     if (still) return;
     timeline = gsap
       .timeline({
@@ -64,6 +70,7 @@ export async function initHero(canvas: HTMLCanvasElement) {
       .to(stage.rotation, { z: narrow ? 0 : 0.2, y: Math.PI * 2 }, 0)
       .to(stage.scale, { x: size, y: size, z: size }, 0)
       .to(sign.material, { opacity: 0, duration: 0.6 }, 0)
+      .to(bar.material, { opacity: 0, duration: 0.4 }, 0)
       .to(stage.position, { x: -side }, 1)
       .to(stage.rotation, { z: narrow ? 0 : -0.2, y: Math.PI * 4 }, 1);
   }
@@ -81,16 +88,16 @@ export async function initHero(canvas: HTMLCanvasElement) {
     view.w = view.h * camera.aspect;
     // Fit the sign and backdrop to what the camera sees at their depth.
     const far = (camera.position.z + 1.5) / camera.position.z;
-    sign.scale.setScalar(Math.min(view.w * far * 0.92, 7.5));
-    sign.position.y = (view.w < view.h ? 1.35 : 1.05) * far; // level with the thin neck, so the name stays readable
+    sign.scale.setScalar(Math.min(view.w * far * 0.92, 6.2));
+    sign.position.y = (view.w < view.h ? 1.4 : 1.2) * far; // above the head, so the name stays readable
     glow.scale.setScalar(Math.max(1, (view.w * 1.8) / 6));
-    air.material.uniforms.scale.value = renderer.getPixelRatio() * (h / 120);
+    air.material.uniforms.scale.value = surge.scale.value = renderer.getPixelRatio() * (h / 120);
     choreograph();
     render();
   }
   new ResizeObserver(resize).observe(canvas);
 
-  // Hover leans the bottle toward the cursor. Dragging turns it all the way round.
+  // Hover leans the pint toward the cursor. Dragging turns it all the way round.
   const spin = { x: 0, y: 0 };
   const hover = { x: 0, y: 0 };
   let last: { x: number; y: number } | null = null;
@@ -101,9 +108,9 @@ export async function initHero(canvas: HTMLCanvasElement) {
     // The solid sections cover the canvas completely, so skip drawing there.
     if (story.getBoundingClientRect().bottom <= 0) return;
     const ease = still ? 1 : 0.12;
-    bottle.rotation.y += (spin.y + hover.y - bottle.rotation.y) * ease;
-    bottle.rotation.x += (spin.x + hover.x - bottle.rotation.x) * ease;
-    air.material.uniforms.time.value = time / 1000;
+    pint.rotation.y += (spin.y + hover.y - pint.rotation.y) * ease;
+    pint.rotation.x += (spin.x + hover.x - pint.rotation.x) * ease;
+    air.material.uniforms.time.value = surge.time.value = time / 1000;
     render();
   };
 
@@ -152,7 +159,9 @@ export async function initHero(canvas: HTMLCanvasElement) {
     addEventListener('scroll', () => update(), { passive: true });
     return;
   }
-  gsap.from(bottle.position, { y: -3.5, duration: 1.4, ease: 'power3.out' }); // one entrance
+  // One entrance: the glass arrives freshly poured and settles.
+  gsap.from(pint.position, { y: -0.5, duration: 0.9, ease: 'power3.out' });
+  gsap.fromTo(surge.settle, { value: 0 }, { value: 1, duration: 4.5, ease: 'power1.inOut' });
   // Stop the loop once the story has scrolled away, and restart it on the way back.
   new IntersectionObserver(([entry]) => renderer.setAnimationLoop(entry.isIntersecting ? update : null)).observe(story);
 }

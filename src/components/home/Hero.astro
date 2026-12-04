@@ -1,52 +1,37 @@
 ---
 import site from '../../data/site.json';
 ---
-<canvas id="stage" aria-hidden="true"></canvas>
+<!-- The pint is ray-traced in Blender: 36 views around the glass (3d/pint/photo/render_turn.py). -->
+<div id="stage">
+  <div id="pint">
+    <img src="/images/pint/00.webp" alt="A pint of stout with the Chauve shamrock mark" width="540" height="1012" fetchpriority="high" />
+  </div>
+</div>
 
 <div class="story">
   <section class="panel hero">
-    <h1 class="signboard">{site.short}<span class="sr-only"> Irish Restaurant, Atlanta</span></h1>
-    <img class="fallback" src="/images/bottle.webp" alt="" width="480" height="1200" loading="lazy" />
-    <p class="lede">An Irish kitchen and bar in {site.city}.</p>
-    <p class="actions">
-      <a class="button" href="#menu">See the menu</a>
-      <a class="button quiet" href="#visit">Find us</a>
+    <h1 class="signboard">{[...site.short].map((letter) => <span aria-hidden="true">{letter}</span>)}<span class="sr-only">{site.short} Irish Restaurant, Atlanta</span></h1>
+    <div class="counter" aria-hidden="true"></div>
+    <p class="tagline">Irish kitchen &amp; bar in {site.city}</p>
+    <p class="actions hero-actions">
+      <a class="button" href="/reserve">Request a table</a>
+      <a class="button quiet" href="#menu">See the menu</a>
     </p>
   </section>
 
   <section class="panel left">
     <h2>Pull up a stool</h2>
-    <p>Low lamps, dark wood and a bar that remembers your order. Come for one and stay for the stew.</p>
+    <p>Come for one and stay for the stew.</p>
   </section>
 
   <section class="panel right">
     <h2>Poured cold, served slow</h2>
-    <p>Drag the bottle to turn it. Then scroll down to the kitchen.</p>
+    <p>Drag the glass to turn it. Then scroll down to the kitchen.</p>
   </section>
 </div>
 
 <script>
-  const canvas = document.getElementById('stage') as HTMLCanvasElement;
-  const root = document.documentElement;
-  const fail = () => {
-    root.classList.remove('is-3d');
-    root.classList.add('no-3d');
-  };
-  const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
-
-  async function start() {
-    try {
-      const { initHero } = await import('../../scripts/three/hero');
-      await initHero(canvas);
-      root.classList.add('is-3d');
-    } catch (error) {
-      console.warn('3D scene unavailable', error);
-      fail();
-    }
-  }
-
-  canvas.addEventListener('webglcontextlost', fail);
-  if (saveData || !document.createElement('canvas').getContext('webgl2')) fail();
-  // Let the heading and buttons paint before fetching three.js.
-  else requestAnimationFrame(() => setTimeout(start));
+  import { initPint } from '../../scripts/pint-turn';
+  initPint();
+  import '../../scripts/motion';
 </script>

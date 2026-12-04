@@ -3,15 +3,37 @@ import '@fontsource/alegreya/400.css';
 import '@fontsource/alegreya/400-italic.css';
 import '@fontsource/alegreya/700.css';
 import '@fontsource/im-fell-english-sc/400.css';
+import '@fontsource/cinzel/800.css';
 import '../styles/global.css';
 import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
+import ConsentBanner from '../components/ui/ConsentBanner.astro';
+import site from '../data/site.json';
 
 interface Props {
-  title?: string;
-  description?: string;
+  title: string;
+  description: string;
+  noindex?: boolean;
+  jsonLd?: object;
 }
-const { title = 'Chauve Irish Restaurant', description = '' } = Astro.props;
+const { title, description, noindex = false, jsonLd } = Astro.props;
+const path = Astro.url.pathname;
+const url = new URL(path, Astro.site).href;
+const indexable = import.meta.env.PUBLIC_INDEXABLE === 'true';
+
+// Confirmed fields only: empty means unconfirmed and is left out.
+// ponytail: openingHours omitted until hours.json holds confirmed, machine-readable times.
+const restaurant = {
+  '@context': 'https://schema.org',
+  '@type': 'Restaurant',
+  name: site.name,
+  url: new URL('/', Astro.site).href,
+  servesCuisine: 'Irish',
+  ...(site.address && { address: site.address }),
+  ...(site.phone && { telephone: site.phone }),
+  ...(site.email && { email: site.email }),
+};
+const ld = jsonLd ?? (path === '/' || path === '/contact/' ? restaurant : undefined);
 ---
 <!doctype html>
 <html lang="en">
@@ -20,9 +42,17 @@ const { title = 'Chauve Irish Restaurant', description = '' } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#0f2a1f" />
-    <!-- Preview only. Remove at launch (docs/DEPLOYMENT.md). -->
-    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#d8a50f" />
+    {(!indexable || noindex) && <meta name="robots" content="noindex" />}
+    {!noindex && <link rel="canonical" href={url} />}
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta name="twitter:card" content="summary" />
+    <!-- TODO: og:image once a real 1200x630 photo exists. -->
+    {ld && <script is:inline type="application/ld+json" set:html={JSON.stringify(ld).replace(/</g, '\\u003c')} />}
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -31,8 +61,11 @@ const { title = 'Chauve Irish Restaurant', description = '' } = Astro.props;
       <slot />
     </main>
     <Footer />
+    <ConsentBanner />
     <script>
+      import '../scripts/consent';
       import '../scripts/scroll';
+      import '../scripts/cart';
     </script>
   </body>
 </html>

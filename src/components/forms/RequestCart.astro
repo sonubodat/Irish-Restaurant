@@ -1,0 +1,36 @@
+---
+---
+<section class="cart" id="request-cart" aria-labelledby="cart-title">
+  <h2 id="cart-title" tabindex="-1">Your request</h2>
+  <p id="cart-empty">No dishes added. Dishes are optional. <a href="/menu/">See the menu</a></p>
+  <ul id="cart-list"></ul>
+  <p id="items-error" class="error" hidden></p>
+</section>
+
+<template id="cart-row">
+  <li>
+    <span class="dish"></span>
+    <span class="stepper">
+      <button type="button" data-step="-1">-</button>
+      <input type="number" min="1" max="20" inputmode="numeric" />
+      <button type="button" data-step="1">+</button>
+    </span>
+    <button type="button" class="remove">Remove</button>
+  </li>
+</template>
+
+<style is:global>
+  /* Global because rows are cloned from the template; everything is scoped under .cart. */
+  .cart h2 { font-size: 2.25rem; }
+  .cart ul { list-style: none; padding: 0; margin-top: 1rem; }
+  .cart li { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; padding: 0.75rem 0; border-bottom: 1px solid var(--color-bottle); }
+  .cart .dish { flex: 1 1 100%; }
+  .cart .stepper { display: flex; gap: 0.25rem; }
+  .cart button, .cart input { min-width: 44px; min-height: 44px; color: var(--color-bottle); background: var(--color-cap); border: 2px solid var(--color-bottle); }
+  .cart button { cursor: pointer; padding: 0 0.75rem; }
+  .cart input { width: 4rem; text-align: center; }
+  .cart :focus-visible { outline: 3px solid var(--color-bottle); outline-offset: 2px; }
+  .cart .remove { margin-left: auto; }
+  .cart > p, .cart > ul { margin-top: 1rem; }
+  .cart .error { color: var(--color-error); }
+</style>

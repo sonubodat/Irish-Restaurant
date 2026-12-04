@@ -1,0 +1,49 @@
+---
+import Base from '../layouts/Base.astro';
+import PageIntro from '../components/ui/PageIntro.astro';
+import ReservationForm from '../components/forms/ReservationForm.astro';
+import RequestCart from '../components/forms/RequestCart.astro';
+import site from '../data/site.json';
+import { REQUEST_NOTICE } from '../lib/reservation-schema';
+---
+<Base
+  title="Reserve | Chauve Irish Restaurant, Atlanta"
+  description="Send a table request to Chauve Irish Restaurant in Atlanta. The restaurant confirms; no payment is taken."
+>
+  <PageIntro title="Request a table" />
+  <div class="reserve">
+    <p class="notice">{REQUEST_NOTICE}</p>
+
+    <div class="columns" id="request">
+      <RequestCart />
+      <ReservationForm />
+    </div>
+
+    <section id="success" hidden>
+      <h2 tabindex="-1">Request sent</h2>
+      <p>Request sent. Reference <strong id="reference"></strong>.</p>
+      <p>{REQUEST_NOTICE}</p>
+      <p>The restaurant will contact you to confirm.</p>
+      <p id="no-ack" hidden>We could not send your confirmation email; keep this reference.</p>
+    </section>
+
+    <template id="call-link">
+      {site.phone && <a href={`tel:${site.phone.replace(/[^+\d]/g, '')}`}>Call {site.phone}</a>}
+    </template>
+  </div>
+</Base>
+
+<script>
+  import '../scripts/reserve';
+</script>
+
+<style>
+  .reserve { position: relative; padding: 2rem 5vw 5rem; max-width: 72rem; margin: 0 auto; }
+  .notice { margin: 0 0 2rem; padding: 1rem 1.25rem; border: 2px solid var(--color-bottle); background: var(--color-tint); }
+  .columns { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3rem; }
+  @media (min-width: 900px) { .columns { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: start; } }
+  .columns[hidden] { display: none; }
+  #success { overflow-wrap: anywhere; }
+  .reserve a { text-decoration: underline; }
+  #success p { margin-top: 1rem; max-width: 36rem; }
+</style>

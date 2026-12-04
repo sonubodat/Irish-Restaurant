@@ -1,7 +1,27 @@
 ---
 import site from '../../data/site.json';
+import hours from '../../data/hours.json';
+import ContactActions from '../ui/ContactActions.astro';
+
+const path = Astro.url.pathname;
+const links = [
+  { label: 'Reviews', href: '/reviews/' },
+  { label: 'Jobs', href: '/jobs/' },
+  { label: 'Privacy', href: '/privacy/' },
+];
+const analytics = Boolean(import.meta.env.PUBLIC_GA4_ID || import.meta.env.PUBLIC_CLARITY_ID);
 ---
 <footer class="site-footer">
   <p>{site.name}, {site.city}.</p>
+  <ContactActions />
+  <ul class="footer-hours" aria-label="Opening hours">
+    {hours.map((h) => <li>{h.day}: {h.open}</li>)}
+  </ul>
+  <nav aria-label="Footer">
+    <ul class="footer-links">
+      {links.map((l) => <li><a href={l.href} aria-current={path === l.href ? 'page' : undefined}>{l.label}</a></li>)}
+      {analytics && <li><button type="button" data-consent-open>Cookie settings</button></li>}
+    </ul>
+  </nav>
   {site.ageNotice && <p>{site.ageNotice}</p>}
 </footer>

@@ -1,0 +1,12 @@
+---
+const enabled = Boolean(import.meta.env.PUBLIC_GA4_ID || import.meta.env.PUBLIC_CLARITY_ID);
+---
+{enabled && (
+  <section id="consent" class="consent" aria-label="Cookie choice" hidden>
+    <p>May we use analytics cookies to see how the site is used? <a href="/privacy/">Privacy policy</a></p>
+    <div class="actions">
+      <button type="button" class="button" data-consent="granted">Accept analytics</button>
+      <button type="button" class="button" data-consent="denied">Reject analytics</button>
+    </div>
+  </section>
+)}

@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import PageIntro from '../components/ui/PageIntro.astro';
+import Placeholder from '../components/ui/Placeholder.astro';
+import ContactActions from '../components/ui/ContactActions.astro';
+import events from '../data/events.json';
+---
+<Base title="Private events | Chauve Irish Restaurant, Atlanta" description="Birthdays and work nights at Chauve in Atlanta. How to ask about a group.">
+  <PageIntro title="Private events">
+    Bring the whole crowd.
+    <Placeholder text="Sample occasions. The restaurant will confirm what it offers." />
+  </PageIntro>
+  <section class="solid page paper">
+    <ul class="items wide">
+      {events.map((e) => (
+        <li class="board">
+          <h2>{e.name}</h2>
+          <p>{e.description}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+  <section class="solid page tint">
+    <div>
+      <h2>How to ask</h2>
+      <p>For a party of up to 20, send a table request and tell us the occasion in the notes. The restaurant must confirm.</p>
+      <p class="note">The limit of 20 is to be confirmed by the restaurant.</p>
+      <p><a class="button" href="/reserve/">Request a table</a></p>
+      <p>For a larger group, contact the restaurant directly.</p>
+      <ContactActions emailSubject="Private event enquiry" />
+    </div>
+  </section>
+</Base>

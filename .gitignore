@@ -13,3 +13,8 @@ pexels-*.jpg
 .dev.vars
 .DS_Store
 .dist/
+.env*
+.dev.vars*
+!.dev.vars.example
+.wrangler/
+graphify-out/

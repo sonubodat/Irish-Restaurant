@@ -1,86 +1,213 @@
 @import "tailwindcss";
 
-/* Painted shopfront green, snug oxblood, gold leaf, stout and its head. */
-@theme {
-  --color-green: #0f2a1f;
-  --color-oxblood: #4a1218;
-  --color-gold: #d4a443;
-  --color-porter: #15100c;
-  --color-foam: #efe3c6;
+/* Taken from the first beer bottle: the lager, its green label, label cream and the white cap. */
+@theme static {
+  --color-beer: #d8a50f;
+  --color-bottle: #0f2a1f;
+  --color-cream: #efe3c6;
+  --color-tint: #e4d3a8;
+  --color-cap: #f7f6f0;
+  --color-error: #8f1d0e;
   --font-display: "IM Fell English SC", Georgia, serif;
   --font-body: Alegreya, Georgia, serif;
+  --font-hero: Cinzel, Georgia, serif;
 }
 
+/* Print rules: flat colour, hard edges, 2px rules. No gradients, glows or shadows. */
 @layer components {
-body { background: var(--color-green); color: var(--color-foam); font: 1.125rem/1.6 var(--font-body); }
-h1, h2, h3 { font-family: var(--font-display); font-weight: 400; line-height: 1.05; }
-h2 { font-size: clamp(2.5rem, 6vw, 4.5rem); color: var(--color-gold); margin-bottom: 1rem; }
-h3 { font-size: clamp(2rem, 4vw, 3rem); }
-a:focus-visible { outline: 3px solid var(--color-foam); outline-offset: 3px; }
+html { background: var(--color-cream); }
+body { background: var(--color-cream); color: var(--color-bottle); font: 1.1875rem/1.55 var(--font-body); }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 400; line-height: 1; text-wrap: balance; }
+h2 { font-size: clamp(2.5rem, 6vw, 4.75rem); margin-bottom: 1.25rem; }
+h3 { font-size: clamp(1.9rem, 3.4vw, 2.75rem); }
+p { text-wrap: pretty; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.note { font-style: italic; }
 
-.button { display: inline-block; padding: 0.7rem 1.5rem; background: var(--color-gold); color: var(--color-porter); border: 2px solid var(--color-gold); font-family: var(--font-display); font-size: 1.25rem; text-decoration: none; }
-.button.quiet { background: transparent; color: var(--color-gold); }
+/* Green areas flip the button and text colours. */
+.ink, .events, .site-footer, .consent, .counter, .card:nth-child(3n + 2) { --btn-bg: var(--color-beer); --btn-fg: var(--color-bottle); --btn-line: var(--color-beer); background: var(--color-bottle); color: var(--color-cream); }
 
-.solid { position: relative; z-index: 2; padding: 6rem 7vw; }
-.menu { background: var(--color-porter); border-top: 6px double var(--color-gold); }
-.note { font-style: italic; opacity: 0.8; }
-.stack { list-style: none; margin-top: 3rem; }
-.card { position: sticky; top: calc(12vh + var(--i) * 1.25rem); min-height: 46vh; margin-bottom: 14vh; padding: clamp(1.5rem, 5vw, 4rem); display: flex; flex-direction: column; justify-content: flex-end; background: var(--color-green); border: 6px double var(--color-gold); transform-origin: top center; box-shadow: 0 -1rem 2rem #0008; }
-.card:nth-child(even) { background: var(--color-oxblood); }
-.card p { max-width: 32rem; margin-top: 0.75rem; }
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; cursor: pointer; padding: 0.6rem 1.4rem; background: var(--btn-bg, var(--color-bottle)); color: var(--btn-fg, var(--color-cream)); border: 2px solid var(--btn-bg, var(--color-bottle)); font: 1.25rem var(--font-display); text-decoration: none; transition: translate 0.15s; }
+.button:hover { translate: 0 -2px; }
+.button:active { translate: 0 1px; }
+.button.quiet { background: transparent; color: var(--btn-line, var(--color-bottle)); border-color: var(--btn-line, var(--color-bottle)); }
+.actions { display: flex; gap: 0.75rem; margin-top: 1.5rem; flex-wrap: wrap; }
+
+.solid { position: relative; z-index: 2; padding: 6rem 6vw 7rem; }
+
+/* Home: menu cards, printed like labels, stacking on scroll. */
+.menu { background: var(--color-beer); }
+.stack { list-style: none; margin-top: 3rem; max-width: 62rem; margin-left: auto; }
+.card { position: sticky; top: calc(10vh + var(--i) * 1.5rem); min-height: 44vh; margin-bottom: 14vh; padding: clamp(1.5rem, 4vw, 3.5rem); display: grid; align-content: space-between; gap: 3rem; background: var(--color-cream); outline: 1px solid currentColor; outline-offset: -0.75rem; border-top: 2px solid var(--color-bottle); transform-origin: top center; }
+.card:nth-child(3n + 3) { background: var(--color-cap); }
+.card p { max-width: 28rem; justify-self: end; }
 .card:last-child { margin-bottom: 0; }
+.events h2 { max-width: 9em; font-size: clamp(3.5rem, 8vw, 7.5rem); }
+.events p { max-width: 34rem; margin-bottom: 1.5rem; }
+@media (min-width: 900px) { .events p, .events .button { margin-left: 45%; } .events .button { display: flex; width: max-content; } }
+.visit { background: var(--color-cream); }
 
-.events { background: var(--color-oxblood); text-align: center; }
-.events p { max-width: 34rem; margin: 0 auto 2rem; }
-.visit { background: var(--color-green); }
-table { width: 100%; border-collapse: collapse; margin-top: 2rem; }
-th, td { text-align: left; padding: 1rem 0.5rem; border-bottom: 1px solid #d4a44366; }
-tbody th { font-weight: 400; }
-thead th { font-family: var(--font-display); color: var(--color-gold); font-size: 1.4rem; }
-dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 2rem; margin-top: 3rem; }
-dt { font-family: var(--font-display); color: var(--color-gold); font-size: 1.4rem; }
+table { width: 100%; max-width: 48rem; border-collapse: collapse; margin-top: 1rem; border-top: 2px solid currentColor; }
+th, td { text-align: left; padding: 0.9rem 0; border-bottom: 1px solid currentColor; font-weight: 400; }
+td { text-align: right; }
+thead th { font: 1.25rem var(--font-display); }
+thead th:last-child { text-align: right; }
 
-/* Header */
-.skip { position: absolute; left: 1rem; top: -10rem; z-index: 20; background: var(--color-foam); color: var(--color-porter); padding: 0.75rem 1rem; }
+/* Header: a green shop fascia with a scalloped edge (drawn in FigCraft). */
+.skip { position: absolute; left: 1rem; top: -10rem; z-index: 20; background: var(--color-cap); color: var(--color-bottle); padding: 0.75rem 1rem; }
 .skip:focus { top: 1rem; }
-.site-header { position: absolute; inset: 0 0 auto; z-index: 10; display: flex; align-items: center; justify-content: space-between; padding: 1rem 5vw; }
-.brand, .site-nav a { display: inline-flex; align-items: center; min-height: 44px; font-family: var(--font-display); color: var(--color-gold); text-decoration: none; }
-.brand { font-size: 1.75rem; }
-.site-nav a { font-size: 1.25rem; }
-.site-nav a:hover { text-decoration: underline; text-underline-offset: 0.3em; }
-.site-nav ul { list-style: none; display: flex; gap: 2rem; }
-.nav-toggle { display: none; min-height: 44px; padding: 0 1.1rem; font: 1.15rem var(--font-display); color: var(--color-gold); background: var(--color-porter); border: 2px solid var(--color-gold); cursor: pointer; }
-.site-nav { display: block; position: static; background: transparent; border: 0; overflow: visible; color: inherit; }
-@media (max-width: 700px) {
+.site-header { position: absolute; inset: 0 0 auto; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.55rem 4.4vw; background: var(--color-bottle); border-bottom: 2px solid var(--color-beer); color: var(--color-cream); --btn-bg: var(--color-beer); --btn-fg: var(--color-bottle); }
+.site-header::after { content: ""; position: absolute; inset: calc(100% + 2px) 0 auto; height: 12px; background: url(/images/pub-ui/scallop.svg) repeat-x top / 34px 12px; pointer-events: none; }
+.site-header .brand { gap: 0.5rem; font-family: var(--font-hero); font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; }
+.site-header .brand::before { content: ""; width: 1.1em; height: 1.05em; background: url(/images/pub-ui/shamrock.svg) center / contain no-repeat; }
+.brand, .site-nav a { display: inline-flex; align-items: center; min-height: 44px; font-family: var(--font-display); text-decoration: none; }
+.brand { font-size: 1.6rem; }
+.site-nav { display: block; position: static; background: transparent; border: 0; overflow: visible; color: inherit; margin-left: auto; margin-right: 1rem; }
+.site-nav ul { list-style: none; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 1.25rem; }
+.site-nav a { font-size: 1.15rem; }
+.site-nav a:hover, .site-nav a[aria-current="page"], .footer-links a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.35em; }
+.header-actions { display: flex; align-items: center; gap: 0.5rem; }
+.nav-cta { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0 1rem; font-size: 1.15rem; white-space: nowrap; }
+.nav-toggle { display: none; min-height: 48px; padding: 0 1.1rem; font: 1.15rem var(--font-display); color: var(--color-cream); background: transparent; border: 2px solid var(--color-cream); cursor: pointer; }
+@media (max-width: 1100px) {
   .nav-toggle { display: block; }
   .site-nav:not(:popover-open) { display: none; }
-  .site-nav { position: fixed; inset: 4.75rem 5vw auto; width: auto; margin: 0; padding: 0.75rem 1.5rem; background: var(--color-porter); border: 6px double var(--color-gold); }
-  .site-nav ul { flex-direction: column; gap: 0.25rem; }
+  .site-nav { position: fixed; inset: 5.25rem 4.4vw auto; width: auto; max-height: calc(100dvh - 6rem); overflow-y: auto; margin: 0; padding: 0.75rem 1.5rem; background: var(--color-bottle); color: var(--color-cream); border: 2px solid var(--color-beer); }
+  .site-nav ul { flex-direction: column; flex-wrap: nowrap; align-items: flex-start; }
 }
 
-/* Hero: text is plain HTML and readable before (or without) the 3D scene. */
-#stage { position: fixed; top: 0; left: 0; width: 100%; height: 100lvh; z-index: 0; opacity: 0; transition: opacity 0.6s; }
-.is-3d #stage { opacity: 1; }
-.story { position: relative; z-index: 1; }
-.panel { height: 100svh; display: flex; flex-direction: column; justify-content: center; padding: 6vh 7vw; }
+/* Hero: a beer label. Name set large on the left, the pint on the right, standing on the green counter. */
+#stage { position: fixed; inset: 0 0 auto; height: 100svh; z-index: 1; pointer-events: none; }
+#pint { position: absolute; left: 73%; top: 20svh; height: 64svh; width: 34.15svh; margin-left: -17.07svh; will-change: transform; }
+#pint img, #pint canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+body:has(#stage), html:has(#stage) .story { background: var(--color-beer); }
+.story { position: relative; touch-action: pan-y; cursor: grab; }
+.panel { height: 100svh; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 0 6vw; }
+.panel > * { position: relative; z-index: 2; }
+.panel h2 { max-width: 8em; font-size: clamp(3rem, 7vw, 6.5rem); }
 .panel p { max-width: 24rem; }
-.hero { position: relative; justify-content: flex-end; align-items: center; text-align: center; padding-bottom: 5vh; }
-.signboard { position: absolute; left: 0; right: 0; top: 26%; translate: 0 -50%; font-size: min(22vw, 32vh); line-height: 1; color: var(--color-gold); text-shadow: 0.025em 0.03em 0 #05100b; transition: opacity 0.6s; }
-.is-3d .signboard { opacity: 0; } /* the scene paints its own sign behind the bottle */
-.right { align-items: flex-end; text-align: right; }
-.actions { display: flex; gap: 1rem; margin-top: 1rem; flex-wrap: wrap; justify-content: center; }
-.fallback { position: absolute; left: 50%; top: 25%; height: 50%; width: auto; translate: -50% 0; z-index: 1; display: none; }
-.no-3d .fallback { display: block; }
-.no-3d .signboard { top: 17%; }
+.right { padding-left: 54vw; }
+.hero { position: relative; }
+.panel > .signboard { position: absolute; z-index: 0; left: 5.4vw; top: 17svh; font-family: var(--font-hero); font-weight: 800; font-size: min(13vw, 24svh); line-height: 0.85; }
+.signboard > span[aria-hidden] { display: inline-block; }
+.panel > .tagline { position: absolute; left: 6vw; top: 49svh; max-width: 13em; padding-top: 1rem; border-top: 2px solid currentColor; font: clamp(1.6rem, 2.6vw, 2.4rem)/1.1 var(--font-display); }
+.panel > .counter { position: absolute; z-index: 0; inset: 82svh 0 0; }
+.panel > .hero-actions { position: absolute; left: 6vw; top: 82svh; bottom: 0; align-items: center; align-content: center; margin: 0; --btn-bg: var(--color-beer); --btn-fg: var(--color-bottle); --btn-line: var(--color-beer); }
 
-.site-footer { position: relative; z-index: 2; background: var(--color-porter); text-align: center; font-size: 0.95rem; padding: 2.5rem 7vw; }
+.showcase { padding-block: 4rem; background: var(--color-bottle); color: var(--color-cream); }
+.showcase img { display: block; width: min(100%, 30rem); height: auto; }
+.showcase figcaption { margin-top: 0.75rem; font-style: italic; font-size: 0.95rem; }
 
+/* Inner pages */
+.intro { background: var(--color-beer); padding: 8.5rem 6vw 3rem; }
+.fascia { font-size: clamp(3.5rem, 11vw, 9rem); line-height: 0.9; padding-bottom: 1.5rem; border-bottom: 2px solid currentColor; }
+.intro-lede { max-width: 36rem; padding-top: 1.25rem; }
+.intro-lede:empty { display: none; }
+.paper { background: var(--color-cream); }
+.tint { background: var(--color-tint); }
+.page { padding-block: 4rem 5rem; }
+.page > * { max-width: 38rem; }
+.page > .wide { max-width: 68rem; }
+.page p { margin-bottom: 1rem; }
+.page h2 { font-size: clamp(2.25rem, 5vw, 3.5rem); }
+.page h3 { font-size: 1.75rem; }
+.page a:not(.button) { text-decoration: underline; text-underline-offset: 0.2em; }
+.page .actions { margin-bottom: 0; }
+.page ul:not([class]) { list-style: disc; padding-left: 1.25rem; margin-bottom: 1rem; }
+.items { list-style: none; display: grid; column-gap: 4rem; }
+.items > li { padding-block: 1.5rem; border-top: 2px solid currentColor; }
+.items .button { font-size: 1.1rem; }
+@media (min-width: 900px) { .items { grid-template-columns: 1fr 1fr; } }
+.board { border: 2px solid currentColor; padding: 1.5rem; }
+.photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr)); gap: 1rem; }
+.photos img { width: 100%; height: auto; }
+
+.contact { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-top: 2rem; }
+.contact address, .contact .note { flex-basis: 100%; margin: 0; }
+.contact .button { overflow-wrap: anywhere; }
+.consent { position: fixed; inset: auto 0 0; z-index: 30; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 2rem; padding: 1rem 6vw; }
+.consent a { text-decoration: underline; }
+.consent .actions { margin: 0; }
+.consent .button { min-width: 13rem; }
+
+.site-footer { position: relative; z-index: 2; font-size: 1rem; padding: 3.5rem 6vw; }
+.footer-hours { list-style: none; margin-block: 1.5rem; }
+.footer-links { list-style: none; display: flex; flex-wrap: wrap; gap: 0 1.5rem; border-top: 1px solid currentColor; padding-top: 0.5rem; }
+.footer-links a, .footer-links button { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; cursor: pointer; }
+.footer-links button { text-decoration: underline; }
+
+/* The walk along the bar: the view stays put while four cards scroll past it. */
+.pub { position: relative; z-index: 2; background: var(--color-bottle); color: var(--color-cream); }
+.pub-view { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.pub-view canvas, .pub-still { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pub-still { object-fit: cover; opacity: 0; transition: opacity 0.5s; }
+.pub-still.on { opacity: 1; }
+.pub-credit { position: absolute; z-index: 1; left: 50%; bottom: 0.6rem; translate: -50% 0; white-space: nowrap; padding: 0.15rem 0.8rem; background: var(--color-bottle); font-size: 0.8rem; }
+.pub-progress { position: absolute; z-index: 1; right: 3.5vw; bottom: 1.25rem; margin: 0; width: 184px; height: 56px; display: flex; align-items: center; justify-content: center; gap: 20px; background: url(/images/pub-ui/plate.svg) center / 100% 100%; }
+.pub-view[data-side="right"] .pub-progress { right: auto; left: 3.5vw; }
+.pub-progress span, .pub-pints span { width: 20px; height: 32px; background: url(/images/pub-ui/pint-empty.svg) center / contain no-repeat; }
+.pub-progress span.full, .pub-pints span.full { background-image: url(/images/pub-ui/pint-full.svg); }
+.pub-steps { position: relative; margin-top: -100svh; }
+.pub-step { height: 100svh; display: flex; align-items: center; padding: 0 4.4vw; pointer-events: none; }
+.pub-step.right { justify-content: flex-end; }
+/* The hanging board: one drawing, with everything on it sized from its width. */
+.pub-card { pointer-events: auto; flex: none; width: min(440px, 100%, (100svh - 3rem) * 0.7); aspect-ratio: 440 / 628; container-type: inline-size; background: url(/images/pub-ui/board.svg) center / 100% 100%; text-align: center; }
+.pub-board { display: flex; flex-direction: column; align-items: center; padding: 23.9cqw 9cqw 0; }
+.pub-cap { display: grid; place-items: center; width: 12.3cqw; aspect-ratio: 1; background: url(/images/pub-ui/cap.svg) center / contain; font: 5.2cqw var(--font-display); }
+.pub-label { margin: 2.4cqw 0 0; color: var(--color-beer); font: 4.5cqw/1.2 var(--font-display); }
+.pub-rule { width: 68cqw; height: auto; margin-top: 1.6cqw; }
+.pub-card h2 { display: grid; align-content: center; height: 32cqw; margin: 0; font-size: 12.7cqw; line-height: 1.02; }
+.pub-card h2.pub-name { font: 800 16cqw var(--font-hero); }
+.pub-leaf { width: 10cqw; height: auto; }
+.pub-text { display: grid; place-items: center; height: 17cqw; margin: 2cqw 0; font-size: 4.77cqw; line-height: 1.35; }
+.pub-button { display: grid; place-items: center; width: 54.5cqw; min-height: 44px; aspect-ratio: 240 / 58; background: url(/images/pub-ui/button.svg) center / 100% 100%; color: var(--color-bottle); font: 5cqw var(--font-display); text-decoration: none; transition: translate 0.15s; }
+.pub-button:hover { translate: 0 -2px; }
+.pub-button:focus-visible { outline-color: var(--color-cream); }
+.pub-pints { display: none; }
 @media (max-width: 700px) {
-  .signboard, .no-3d .signboard { top: 17%; }
-  .panel { justify-content: flex-end; align-items: center; text-align: center; padding-bottom: 4vh; }
-  .panel:not(.hero) { background: linear-gradient(transparent 55%, #0f2a1fee 75%); }
+  .pub-still { object-position: var(--focus) center; }
+  .pub-progress { display: none; }
+  .pub-credit { left: auto; right: 0.5rem; top: 0.5rem; bottom: auto; translate: none; font-size: 0.7rem; }
+  .pub-step, .pub-step.right { align-items: flex-end; justify-content: center; padding: 0 12px 12px; }
+  .pub-card { width: min(100%, 420px, 66svh); aspect-ratio: 366 / 400; background-image: url(/images/pub-ui/board-small.svg); }
+  .pub-board { position: relative; padding-top: 12.6cqw; }
+  .pub-cap { position: absolute; top: -1.4cqw; width: 14.7cqw; font-size: 6.3cqw; }
+  .pub-label { margin-top: 4cqw; font-size: 5cqw; }
+  .pub-card h2 { height: 23cqw; font-size: 9.3cqw; }
+  .pub-card h2.pub-name { font-size: 14.7cqw; }
+  .pub-leaf { display: none; }
+  .pub-text { height: 15cqw; font-size: 4.65cqw; margin: 1cqw 0 3cqw; }
+  .pub-button { width: 66cqw; font-size: 5.5cqw; }
+  .pub-pints { display: flex; gap: 5.5cqw; margin-top: 3cqw; }
 }
-@media (prefers-reduced-motion: reduce) {
-  #stage, .signboard { transition: none; }
+/* Too short for a board (a phone on its side): a plain panel with readable type. */
+@media (max-height: 520px) and (min-width: 500px) {
+  .pub-card { width: 20rem; aspect-ratio: auto; background: var(--color-bottle); container-type: normal; }
+  .pub-board { padding: 1rem; }
+  .pub-cap, .pub-rule, .pub-leaf, .pub-pints { display: none; }
+  .pub-label { position: static; margin: 0; font-size: 1rem; }
+  .pub-card h2, .pub-card h2.pub-name { height: auto; font-size: 2rem; }
+  .pub-text { height: auto; margin: 0.5rem 0; font-size: 1rem; }
+  .pub-button { width: 13rem; font-size: 1.1rem; }
+}
+
+@media (min-width: 701px) and (max-aspect-ratio: 1/1) {
+  .panel > .signboard { top: 12svh; font-size: 19vw; }
+  #pint { left: 71%; top: 31svh; height: 53svh; width: 28.3svh; margin-left: -14.15svh; }
+}
+@media (max-width: 700px) {
+  #pint { left: 50%; top: 24svh; height: 52svh; width: 27.75svh; margin-left: -13.87svh; }
+  .site-header { padding-inline: 12px; gap: 0.4rem; }
+  .site-header .brand { font-size: 1.25rem; gap: 0.35rem; }
+  .nav-cta, .nav-toggle { padding-inline: 0.7rem; font-size: 1.05rem; }
+  .panel > .signboard { left: 0; right: 0; top: 14svh; text-align: center; font-size: 19vw; }
+  .panel > .tagline { left: 0; right: 0; top: 76svh; max-width: none; margin: 0; padding: 0.7rem 1rem 0; border: 0; text-align: center; color: var(--color-cream); font-size: 1.15rem; }
+  .panel > .counter { inset-block-start: 75svh; }
+  .panel > .hero-actions { left: 0; right: 0; top: 84svh; justify-content: center; flex-wrap: nowrap; gap: 0.6rem; }
+  .hero-actions .button { padding-inline: 0.8rem; font-size: 1.05rem; white-space: nowrap; }
+  .panel:not(.hero) { justify-content: flex-end; padding: 0; }
+  .panel:not(.hero) > * { width: 100%; max-width: none; margin: 0; padding-inline: 6vw; background: var(--color-cream); }
+  .panel:not(.hero) > h2 { padding-top: 1.25rem; font-size: 2.5rem; border-top: 2px solid var(--color-bottle); }
+  .panel:not(.hero) > p { padding-block: 0.5rem 2rem; }
 }
 }

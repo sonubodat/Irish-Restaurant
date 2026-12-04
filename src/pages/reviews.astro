@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import PageIntro from '../components/ui/PageIntro.astro';
+import reviews from '../data/reviews.json';
+
+interface Review { quote: string; author: string; source: string; date: string }
+const list: Review[] = reviews;
+---
+<Base title="Reviews | Chauve Irish Restaurant, Atlanta" description="Guest reviews of Chauve in Atlanta, shared with permission.">
+  <PageIntro title="Reviews" />
+  <section class="solid page tint">
+    <div>
+      {list.length ? list.map((r) => (
+        <figure class="board">
+          <blockquote><p>{r.quote}</p></blockquote>
+          <figcaption>{r.author}, {r.source}, {r.date}</figcaption>
+        </figure>
+      )) : <p>Guest reviews will appear here, shared with permission.</p>}
+    </div>
+  </section>
+</Base>

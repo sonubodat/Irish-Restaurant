@@ -2,8 +2,11 @@
 
 | File | What is in it |
 |---|---|
+| [AGENTS.md](AGENTS.md) | Start here: commands, rules, hero map |
 | [PLAN.md](PLAN.md) | The approved plan |
+| [../3d/](../3d/README.md) | 3D and design source files (pint, pub scene) |
 | [TASKS.md](TASKS.md) | Checklist by milestone |
+| [BUILD_LOG.md](BUILD_LOG.md) | What was done and how |
 | [PRD.md](PRD.md) | Pages, features, acceptance, out of scope |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | How the parts fit |
 | [TECH_STACK.md](TECH_STACK.md) | Chosen and rejected tools |

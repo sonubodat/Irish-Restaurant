@@ -1,0 +1,11 @@
+_private/
+.env*
+.dev.vars*
+node_modules/
+dist/
+.dist/
+.astro/
+.wrangler/
+public/
+graphify-out/
+3d/**/out*/

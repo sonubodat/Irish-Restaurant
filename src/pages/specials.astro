@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import PageIntro from '../components/ui/PageIntro.astro';
+import Placeholder from '../components/ui/Placeholder.astro';
+import specials from '../data/specials.json';
+---
+<Base title="Specials | Chauve Irish Restaurant, Atlanta" description="Soup of the day and rotating specials at Chauve in Atlanta.">
+  <PageIntro title="Specials"><Placeholder text="Sample specials. The restaurant will confirm what is served and when." /></PageIntro>
+  <section class="solid page paper">
+    {specials.length ? (
+      <ul class="items wide">
+        {specials.map((s) => (
+          <li class="board">
+            <h2>{s.name}</h2>
+            <p>{s.description}</p>
+            {s.when === 'To be confirmed' ? <Placeholder text="When: to be confirmed by the restaurant." /> : <p>{s.when}</p>}
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <div>
+        <p>No specials listed right now.</p>
+        <p><a class="button" href="/menu/">See the menu</a></p>
+      </div>
+    )}
+  </section>
+</Base>

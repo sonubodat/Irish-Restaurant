@@ -1,0 +1,4 @@
+{"open":"builtin:plane","steps":[
+ {"id":"layer.add.fill","params":{"name":"handling marks"}},
+ {"id":"layer.fill.set","params":{"channel":"roughness","procedural":"fingerprints","scale":2,"seed":3,"low":0.02,"high":0.09}}
+],"save":"glass.tcraft"}

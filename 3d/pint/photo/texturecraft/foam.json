@@ -1,0 +1,4 @@
+{"open":"builtin:plane","steps":[
+ {"id":"layer.add.fill","params":{"name":"bubbles"}},
+ {"id":"layer.fill.set","params":{"channel":"height","procedural":"cells","scale":6,"seed":7,"contrast":0.4}}
+],"save":"foam.tcraft"}

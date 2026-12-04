@@ -1,0 +1,4 @@
+[
+  { "id": "soup-of-the-day", "name": "Soup of the day", "description": "A rotating bowl of seasonal soup, served with brown soda bread.", "when": "To be confirmed" },
+  { "id": "chefs-special", "name": "Chef's special", "description": "A rotating main that changes with the seasons.", "when": "To be confirmed" }
+]

@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import PageIntro from '../components/ui/PageIntro.astro';
+import Placeholder from '../components/ui/Placeholder.astro';
+import ContactActions from '../components/ui/ContactActions.astro';
+import HoursTable from '../components/ui/HoursTable.astro';
+import site from '../data/site.json';
+---
+<Base title="Contact | Chauve Irish Restaurant, Atlanta" description="Address, phone, email, opening hours and directions for Chauve in Atlanta.">
+  <PageIntro title="Contact">Find us in {site.city}.</PageIntro>
+  <section class="solid page paper">
+    <div>
+      <h2>Get in touch</h2>
+      <ContactActions />
+    </div>
+  </section>
+  <section class="solid page tint">
+    <div>
+      <h2>Opening hours</h2>
+      <HoursTable />
+    </div>
+  </section>
+  <section class="solid page ink">
+    <div id="map">
+      <h2>Map</h2>
+      {site.address ? (
+        <>
+          <p>Showing the map loads content from Google.</p>
+          <button type="button" class="button" data-map={`https://www.google.com/maps?q=${encodeURIComponent(site.address)}&output=embed`}>Show map</button>
+        </>
+      ) : <Placeholder text="The map will appear once the address is confirmed." />}
+    </div>
+  </section>
+  <script>
+    const button = document.querySelector<HTMLButtonElement>('[data-map]');
+    button?.addEventListener('click', () => {
+      const frame = document.createElement('iframe');
+      frame.title = 'Map to Chauve';
+      frame.loading = 'lazy';
+      frame.src = button.dataset.map!;
+      frame.style.cssText = 'width:100%;aspect-ratio:4/3;border:0';
+      frame.tabIndex = 0;
+      button.replaceWith(frame);
+      frame.focus();
+    });
+  </script>
+</Base>

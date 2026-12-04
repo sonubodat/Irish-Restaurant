@@ -9,7 +9,7 @@ JSON body:
 |---|---|---|
 | name | string | required, 2-80 |
 | email | string | required, valid email |
-| phone | string | required, 7-20 |
+| phone | string | required, 7-20 characters with at least 7 digits |
 | date | YYYY-MM-DD | required, today or later (America/New_York) |
 | time | HH:MM | required |
 | partySize | integer | required, 1-20 (larger groups use Private Events; confirm limit) |

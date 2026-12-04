@@ -1,0 +1,14 @@
+---
+import site from '../../data/site.json';
+import Placeholder from './Placeholder.astro';
+
+interface Props { emailSubject?: string }
+const { emailSubject } = Astro.props;
+const mail = site.email && `mailto:${site.email}${emailSubject ? `?subject=${encodeURIComponent(emailSubject)}` : ''}`;
+---
+<div class="contact">
+  {site.address ? <address>{site.address}</address> : <Placeholder text="Address: to be confirmed by the restaurant." />}
+  {site.phone ? <a class="button" href={`tel:${site.phone.replace(/[^+\d]/g, '')}`} data-track="call_click">Call {site.phone}</a> : <Placeholder text="Phone: to be confirmed by the restaurant." />}
+  {mail ? <a class="button quiet" href={mail}>Email us</a> : <Placeholder text="Email: to be confirmed by the restaurant." />}
+  {site.mapUrl ? <a class="button quiet" href={site.mapUrl} data-track="directions_click">Directions</a> : <Placeholder text="Directions: to be confirmed by the restaurant." />}
+</div>

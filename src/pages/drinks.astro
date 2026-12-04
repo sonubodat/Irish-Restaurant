@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import PageIntro from '../components/ui/PageIntro.astro';
+import Placeholder from '../components/ui/Placeholder.astro';
+import drinks from '../data/drinks.json';
+import site from '../data/site.json';
+---
+<Base title="Drinks | Chauve Irish Restaurant, Atlanta" description="Stout, whiskey, cider and Irish coffee at Chauve in Atlanta. Sample list.">
+  <PageIntro title="Drinks">
+    <Placeholder text="Sample drinks. The final list and prices come from the restaurant." />
+    {site.ageNotice && <p>{site.ageNotice}</p>}
+  </PageIntro>
+  <figure class="solid showcase">
+    <img src="/images/pint-photo.jpg" alt="Illustration of a pint of stout with the Chauve shamrock mark on a wooden bar" width="900" height="1125" />
+    <figcaption>Computer-rendered illustration.</figcaption>
+  </figure>
+  {Object.entries(Object.groupBy(drinks, (item) => item.category)).map(([category, items]) => (
+    <section class="solid page tint">
+      <div class="wide">
+        <h2>{category}</h2>
+        <ul class="items">
+          {items!.map((item) => (
+            <li>
+              <h3>{item.name}</h3>
+              <p>{item.description}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  ))}
+</Base>

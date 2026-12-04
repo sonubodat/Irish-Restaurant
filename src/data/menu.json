@@ -1,7 +1,6 @@
 [
-  { "name": "Stout beef stew", "description": "Beef braised slowly with root vegetables, served with brown soda bread." },
-  { "name": "Shepherd's pie", "description": "Minced lamb and thyme gravy under a browned potato crust." },
-  { "name": "Fish and chips", "description": "Beer-battered white fish, thick-cut chips, mushy peas and tartare." },
-  { "name": "Boxty", "description": "A griddled potato pancake folded around chicken and mushrooms." },
-  { "name": "Irish coffee", "description": "Hot coffee, whiskey and brown sugar under a layer of cold cream." }
+  { "id": "stout-beef-stew", "name": "Stout beef stew", "description": "Beef braised slowly with root vegetables, served with brown soda bread.", "category": "Mains" },
+  { "id": "shepherds-pie", "name": "Shepherd's pie", "description": "Minced lamb and thyme gravy under a browned potato crust.", "category": "Mains" },
+  { "id": "fish-and-chips", "name": "Fish and chips", "description": "Beer-battered white fish, thick-cut chips, mushy peas and tartare.", "category": "Mains" },
+  { "id": "boxty", "name": "Boxty", "description": "A griddled potato pancake folded around chicken and mushrooms.", "category": "Mains" }
 ]

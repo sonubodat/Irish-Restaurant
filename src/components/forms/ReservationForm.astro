@@ -1,0 +1,59 @@
+---
+const fields = [
+  { name: 'name', label: 'Name', type: 'text', autocomplete: 'name', maxlength: 80 },
+  { name: 'email', label: 'Email', type: 'email', autocomplete: 'email', maxlength: 254 },
+  { name: 'phone', label: 'Phone', type: 'tel', autocomplete: 'tel', maxlength: 20 },
+  { name: 'date', label: 'Date', type: 'date' },
+  { name: 'time', label: 'Time', type: 'time', step: 900 },
+] as const;
+const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
+---
+<form id="reservation" method="post" action="/api/reservations" novalidate data-clarity-mask="true" data-sitekey={siteKey}>
+  <div id="error-summary" class="summary" tabindex="-1" hidden></div>
+
+  {fields.map(({ label, ...attrs }) => (
+    <div class="field">
+      <label for={attrs.name}>{label}</label>
+      <input id={attrs.name} required {...attrs} />
+      <p class="error" id={`${attrs.name}-error`} hidden></p>
+    </div>
+  ))}
+
+  <div class="field">
+    <label for="partySize">Party size</label>
+    <input id="partySize" name="partySize" type="number" min="1" max="20" inputmode="numeric" required aria-describedby="partySize-hint" />
+    <p class="note" id="partySize-hint">More than 20? See <a href="/private-events/">Private events</a>.</p>
+    <p class="error" id="partySize-error" hidden></p>
+  </div>
+
+  <div class="field">
+    <label for="notes">Notes (optional)</label>
+    <textarea id="notes" name="notes" rows="4" maxlength="1000" aria-describedby="notes-count"></textarea>
+    <p class="note" id="notes-count">0 of 1000 characters</p>
+    <p class="error" id="notes-error" hidden></p>
+  </div>
+
+  <div class="trap" aria-hidden="true">
+    <label for="website">Leave this empty</label>
+    <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+
+  <div id="turnstile"></div>
+  <p id="form-status" class="error" role="alert"></p>
+  <noscript><p>The request form needs JavaScript.</p></noscript>
+  <button type="submit" class="button" disabled>Send request</button>
+</form>
+
+<style>
+  .field { margin-bottom: 1.25rem; }
+  label { display: block; margin-bottom: 0.25rem; }
+  input, textarea { width: 100%; max-width: 100%; min-height: 44px; padding: 0.5rem 0.75rem; font: inherit; color: var(--color-bottle); background: var(--color-cap); border: 2px solid var(--color-bottle); color-scheme: light; }
+  input:focus-visible, textarea:focus-visible, button:focus-visible, .summary:focus-visible { outline: 3px solid var(--color-bottle); outline-offset: 2px; }
+  [aria-invalid="true"] { border-color: var(--color-error); }
+  .error { color: var(--color-error); }
+  .summary { border: 2px solid var(--color-error); padding: 1rem; margin-bottom: 1.5rem; }
+  .trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  #turnstile { margin-bottom: 1rem; }
+  button[type="submit"] { min-height: 44px; cursor: pointer; }
+  button:disabled { opacity: 0.6; cursor: default; }
+</style>

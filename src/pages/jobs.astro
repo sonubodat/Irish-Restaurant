@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import PageIntro from '../components/ui/PageIntro.astro';
+import jobs from '../data/jobs.json';
+import site from '../data/site.json';
+
+interface Job { id: string; title: string; type: string; description: string }
+const roles: Job[] = jobs;
+---
+<Base title="Jobs | Chauve Irish Restaurant, Atlanta" description="Open roles at Chauve Irish Restaurant in Atlanta.">
+  <PageIntro title="Jobs" />
+  <section class="solid page paper">
+    <div>
+      {roles.length ? (
+        <>
+          {roles.map((job) => (
+            <article>
+              <h2>{job.title}</h2>
+              <p class="note">{job.type}</p>
+              <p>{job.description}</p>
+            </article>
+          ))}
+          {site.email
+            ? <p>Apply by email: <a href={`mailto:${site.email}`}>{site.email}</a>. Please do not send sensitive personal details.</p>
+            : <p class="note">How to apply: to be confirmed by the restaurant.</p>}
+        </>
+      ) : (
+        <>
+          <p>No open roles right now.</p>
+          {site.email && <p>Ask at the bar or <a href={`mailto:${site.email}`}>email us</a>.</p>}
+        </>
+      )}
+    </div>
+  </section>
+</Base>
