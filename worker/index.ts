@@ -99,7 +99,7 @@ async function reserve(req: Request, env: Env): Promise<Response> {
   }
 
   const result = validate(body, { menuIds, today: todayInNewYork() });
-  if (!result.ok) return reply(400, { ok: false, errors: result.errors });
+  if (result.ok === false) return reply(400, { ok: false, errors: result.errors });
   const data = result.data;
   const { requestId } = data;
 

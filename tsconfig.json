@@ -1,5 +1,7 @@
 {
   "extends": "astro/tsconfigs/strict",
+  // Vercel compiles the API function file by file; this rewrites its .ts imports to .js.
+  "compilerOptions": { "rewriteRelativeImportExtensions": true },
   "include": [".astro/types.d.ts", "src", "worker", "tests"],
   "exclude": ["dist"]
 }
