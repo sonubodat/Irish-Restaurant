@@ -67,6 +67,19 @@ export async function start(view: HTMLElement, where: () => number) {
     renderer.render(scene, camera);
   }
 
+  // Warm up the GPU a piece at a time, so the first frame does not freeze the scroll.
+  const maps = new Set<THREE.Texture>();
+  model.traverse((o) => {
+    for (const material of [(o as THREE.Mesh).material].flat()) {
+      for (const value of Object.values(material ?? {})) if (value instanceof THREE.Texture && !value.isRenderTargetTexture) maps.add(value);
+    }
+  });
+  for (const map of maps) {
+    renderer.initTexture(map);
+    await new Promise((next) => setTimeout(next));
+  }
+  await renderer.compileAsync(scene, camera);
+
   renderer.domElement.setAttribute('aria-hidden', 'true');
   view.append(renderer.domElement);
   renderer.setAnimationLoop(frame);

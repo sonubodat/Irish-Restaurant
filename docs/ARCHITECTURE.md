@@ -2,10 +2,11 @@
 
 ## Runtime (Phase 1)
     Browser
-      |-- static pages, assets ----> Cloudflare Worker (static assets)
+      |-- pages (SSR), assets -----> Cloudflare Worker (+ static assets)
       |-- POST /api/reservations --> same Worker --> Resend --> restaurant and guest email
 
-- Astro builds every page to static HTML. Content comes from `src/data/*.json`.
+- Astro renders pages on each request (SSR, `@astrojs/cloudflare`); `robots.txt` and `sitemap.xml` are built once. Content comes from `src/data/*.json`.
+- Worker entry is `worker/ssr.ts`: the API goes to `worker/index.ts`, everything else is rendered, with the headers from `public/_headers` added.
 - `src/lib/reservation-schema.ts` is used by both the form (`scripts/reserve.ts`) and the Worker (`worker/index.ts`; mail in `worker/email.ts`).
 - One Worker serves assets and API: one deploy, one origin, no CORS. No database, no always-on server.
 - Not deployed yet.
@@ -14,7 +15,7 @@
 | Loaded on | Script | Does |
 |---|---|---|
 | every page | `scroll.ts`, `cart.ts`, `consent.ts` | smooth scroll, request cart, analytics consent |
-| home | `pint-turn.ts` + `pint-life.ts` | hero pint: Blender frames on canvas, drawn liquid, foam, drops |
+| home | `pint-turn.ts` + `pint-life.ts` + `glass-worker.ts` | hero pint: Blender frames on canvas, drawn liquid, foam, drops |
 | home | `motion.ts` | GSAP entrance and reveals |
 | home | `pub.ts` → `pub-3d.ts` | bar walk: stills first; three.js and `pub.glb` load only when near |
 | reserve | `reserve.ts` | validate and send the request |

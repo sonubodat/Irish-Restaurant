@@ -3,7 +3,7 @@
 Not set up yet. Nothing has been deployed.
 
 1. Client-owned or agency-managed Cloudflare account (agree which).
-2. `wrangler.jsonc`: Worker entry `worker/index.ts`, assets directory `dist`.
+2. `wrangler.jsonc`: Worker entry `worker/ssr.ts`, assets directory `dist/client`.
 3. Set secrets with `wrangler secret put`.
 4. Verify the sending domain in Resend (SPF, DKIM, DMARC).
 5. `pnpm run build` then `wrangler deploy` to a preview, marked noindex.

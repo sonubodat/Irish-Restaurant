@@ -11,8 +11,11 @@ export function initPub() {
   };
   const pints = [...view.querySelectorAll('.pub-progress span')];
   const steps = [...section.querySelectorAll('.pub-step')];
+  let last = -1;
   const pick = () => {
     const on = Math.round(where());
+    if (on === last) return; // same stop: leave the page alone
+    last = on;
     // One more pint fills at each stop; the plate sits on the side away from the board.
     pints.forEach((pint, i) => pint.classList.toggle('full', i <= on));
     view.dataset.side = steps[on].classList.contains('right') ? 'right' : 'left';

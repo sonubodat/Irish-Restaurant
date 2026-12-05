@@ -1,5 +1,7 @@
 import type { APIRoute } from 'astro';
 
+export const prerender = true;
+
 const routes = ['', 'about', 'menu', 'drinks', 'specials', 'gallery', 'reviews', 'private-events', 'jobs', 'contact', 'reserve', 'privacy'];
 
 export const GET: APIRoute = ({ site }) => {

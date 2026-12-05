@@ -6,7 +6,6 @@ gsap.registerPlugin(ScrollTrigger);
 
 const FRAMES = 36;
 
-
 /** Scroll moves the pint beside the story and turns it; dragging turns it too. */
 export function initPint() {
   const pint = document.getElementById('pint');
@@ -44,6 +43,11 @@ export function initPint() {
   canvas.setAttribute('aria-hidden', 'true');
   const context = canvas.getContext('2d')!;
   let drag = 0;
+  // The glass body never changes: draw it once and copy it each frame.
+  const shade = document.createElement('canvas');
+  shade.width = canvas.width;
+  shade.height = canvas.height;
+  body(shade.getContext('2d')!);
   let shown: ImageBitmap | undefined;
   let beer: ReturnType<typeof createBeer> | undefined;
 
@@ -57,7 +61,7 @@ export function initPint() {
     const dt = Math.min(0.033, deltaMs / 1000);
     context.clearRect(0, 0, canvas.width, canvas.height);
     // Back to front: the glass body, the beer inside it, then the glass's own reflections and drops.
-    body(context);
+    context.drawImage(shade, 0, 0);
     const lean = (Number(gsap.getProperty(pint!, 'rotation')) * Math.PI) / 180;
     context.drawImage(beer!.paint(still ? 0 : dt, still ? 0 : lean), 0, 0);
     context.drawImage(frame, 0, 0);
@@ -73,19 +77,13 @@ export function initPint() {
     if (!response.ok) throw new Error(url);
     return createImageBitmap(await response.blob());
   };
-  // The glass is rendered as light on black: brightness becomes opacity, so black is clear.
-  const clear = async (image: ImageBitmap) => {
-    const sheet = new OffscreenCanvas(image.width, image.height).getContext('2d', { willReadFrequently: true })!;
-    sheet.drawImage(image, 0, 0);
-    const pixels = sheet.getImageData(0, 0, image.width, image.height);
-    const p = pixels.data;
-    for (let i = 0; i < p.length; i += 4) {
-      const a = Math.max(p[i], p[i + 1], p[i + 2]);
-      if (a) for (let k = 0; k < 3; k++) p[i + k] = (p[i + k] * 255) / a;
-      p[i + 3] = a;
-    }
-    return createImageBitmap(pixels);
-  };
+  // One view at a time, so a single waiting promise is enough.
+  const convert = (worker: Worker, url: string) =>
+    new Promise<ImageBitmap | null>((resolve) => {
+      worker.onmessage = (e: MessageEvent<ImageBitmap | null>) => resolve(e.data);
+      worker.onerror = () => resolve(null);
+      worker.postMessage(new URL(url, location.href).href);
+    });
   const load = async () => {
     try {
       beer = createBeer(await picture('/images/liquid.webp'));
@@ -93,12 +91,11 @@ export function initPint() {
       return; // keep the still picture
     }
     if (still) beer.full();
+    const worker = new Worker(new URL('./glass-worker.ts', import.meta.url), { type: 'module' });
     for (let i = 0; i < FRAMES; i += step) {
-      try {
-        frames[i] = await clear(await picture(`/images/glass/${String(i).padStart(2, '0')}.webp`));
-      } catch {
-        // A missing view is skipped.
-      }
+      // A missing view is skipped.
+      const view = await convert(worker, `/images/glass/${String(i).padStart(2, '0')}.webp`);
+      if (view) frames[i] = view;
       // Start pouring as soon as the first view is here; the rest arrive while it fills.
       if (i === 0 && frames[0]) {
         beer.pour();
@@ -106,6 +103,7 @@ export function initPint() {
         gsap.ticker.add(draw);
       }
     }
+    worker.terminate();
   };
   if (document.readyState === 'complete') load();
   else addEventListener('load', load, { once: true });

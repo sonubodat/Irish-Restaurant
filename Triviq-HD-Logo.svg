@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="500" viewBox="0 0 1600 500">
+  <defs>
+    <linearGradient id="triviq-blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0A67D4"/>
+      <stop offset="0.55" stop-color="#087FEA"/>
+      <stop offset="1" stop-color="#03BFEA"/>
+    </linearGradient>
+    <linearGradient id="orbit-blue" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0A67D4"/>
+      <stop offset="1" stop-color="#03D7FE"/>
+    </linearGradient>
+  </defs>
+  <!-- T monogram -->
+  <path d="M92 100 Q92 84 108 84 H430 Q446 84 446 100 V166 Q446 182 430 182 H334 V372 Q334 388 318 388 H220 Q204 388 204 372 V182 H108 Q92 182 92 166 Z" fill="url(#triviq-blue)"/>
+  <!-- Three rising pixel squares -->
+  <rect x="376" y="43" width="42" height="42" rx="3" fill="#03BFEA"/>
+  <rect x="431" y="21" width="31" height="31" rx="2" fill="#03BFEA"/>
+  <rect x="471" y="0" width="24" height="24" rx="2" fill="#03BFEA"/>
+  <!-- Orbital sweep: open, clean band across the monogram -->
+  <path d="M74 276 C143 216 248 200 350 211 C459 222 481 270 424 314 C362 362 232 405 137 393 C66 384 43 342 74 276" fill="none" stroke="url(#orbit-blue)" stroke-width="31" stroke-linecap="round"/>
+  <!-- Crisp inner cut makes the orbit read as a ring, not a swoosh -->
+  <path d="M94 287 C160 245 248 231 340 239 C408 245 431 264 402 286 C351 325 240 364 154 365 C101 365 79 339 94 287" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+  <!-- Wordmark: dark navy stays clear on white; the dot carries the cyan accent -->
+  <text x="555" y="328" font-family="Arial, Helvetica, sans-serif" font-size="274" font-weight="700" letter-spacing="-15" fill="#101722">Triviq</text>
+</svg>

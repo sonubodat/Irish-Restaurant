@@ -6,9 +6,9 @@ Read this first, then [PLAN.md](PLAN.md) and [TASKS.md](TASKS.md).
     pnpm dev            # the owner runs this; do not stop or restart it
     pnpm test           # reservation schema and Worker tests
     pnpm exec astro check
-    pnpm run build      # output in dist/
+    pnpm run build      # output in dist/client and dist/server
 If the dev server shows 404 for new pages, ask the owner to restart it. To check a build without it:
-`python3 -m http.server 4399 --bind 127.0.0.1 -d dist` (stop it afterwards).
+`pnpm preview --port 4399` (stop it with `pnpm exec astro preview stop`).
 
 ## Rules
 - No commit, push or deploy unless the owner asks. No real email sends.
