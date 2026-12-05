@@ -1,11 +1,9 @@
 // Vercel entry for the reservation API. The logic lives in worker/index.ts.
 import worker from '../worker/index.ts';
 
-export const config = { runtime: 'edge' };
-
 declare const process: { env: Record<string, string | undefined> };
 
-export default function handler(req: Request): Promise<Response> {
+function handle(req: Request): Promise<Response> {
   const headers = new Headers(req.headers);
   // The Worker reads Cloudflare's client IP header; replace it with Vercel's.
   headers.delete('CF-Connecting-IP');
@@ -20,3 +18,6 @@ export default function handler(req: Request): Promise<Response> {
     RESERVATION_FROM: process.env.RESERVATION_FROM ?? '',
   });
 }
+
+// Node.js runtime, not Edge: the Edge bundler cannot parse the JSON import in worker/index.ts.
+export default { fetch: handle };
